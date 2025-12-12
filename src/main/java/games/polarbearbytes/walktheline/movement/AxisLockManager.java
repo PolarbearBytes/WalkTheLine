@@ -137,7 +137,7 @@ public class AxisLockManager {
         };
 
         player.setVelocity(newVelocity);
-        player.velocityModified = true;
+        player.knockedBack = true;
     }
 
     /**
@@ -188,6 +188,7 @@ public class AxisLockManager {
     public static LockedAxisData determineDimensionLocks(ServerPlayerEntity player, RegistryKey<World> worldKey) {
         PlayerState state = PlayerState.get();
         MinecraftServer server = player.getEntityWorld().getServer();
+        assert server != null;
         String saveName = server.getSaveProperties().getLevelName();
         Axis axis;
         double coordinate;
